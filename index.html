@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NODERA — облачные GPU-серверы для ИИ и 3D</title>
+<meta name="description" content="Разбери GPU-сервер, запусти симуляцию и рассчитай стоимость вычислений. Интерактивный концепт облачной платформы.">
+<meta name="theme-color" content="#f6f7f5">
+<meta property="og:title" content="NODERA — собери свой GPU-сервер">
+<meta property="og:description" content="Взгляд под крышку облачного сервера. Интерактивный проект Yadzutoro.">
+<meta property="og:image" content="https://yadzutoro-yurei.github.io/nodera/cover.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg"><link rel="preload" href="manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="isliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 4v6h5V4zM13 14v6h5v-6z"/></symbol><symbol id="iconsole" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol><symbol id="ilayers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="iplay" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></symbol><symbol id="isun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"/></symbol><symbol id="imoon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol><symbol id="imenu" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol><symbol id="iclose" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol><symbol id="icpu" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM3 9h2m-2 6h2m14-6h2m-2 6h2M9 3v2m6-2v2M9 19v2m6-2v2"/></symbol><symbol id="icopy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM4 15H3V3h12v1"/></symbol><symbol id="iexpand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol><symbol id="ireplay" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol><symbol id="idisk" viewBox="0 0 24 24"><path d="M4 4h16l2 12H2ZM2 16v5h20v-5M6 18h1"/></symbol><symbol id="istop" viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></symbol><symbol id="icheck" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol></defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#home" aria-label="Nodera на главную"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 36" fill="#ff5c12"><path d="M0 34 13 2h11L11 34zm16 0L29 2h11L27 34zm16 0L45 2h11L43 34z"/></svg>NODERA</a>
+<nav id="links"><a href="#home">Платформа</a><a href="#lab">Демо</a><a href="#config">Конфигуратор</a><a href="#faq">Вопросы</a></nav>
+<div class="tools"><button id="theme" class="square" aria-label="Тёмная тема" aria-pressed="false"><svg aria-hidden="true" class="i"><use href="#imoon"/></svg><svg aria-hidden="true" class="i"><use href="#isun"/></svg></button><button id="console" class="black"><svg aria-hidden="true" class="i"><use href="#iconsole"/></svg>Консоль</button><button id="menu" class="square" aria-expanded="false" aria-controls="links" aria-label="Меню"><svg aria-hidden="true" class="i"><use href="#imenu"/></svg><svg aria-hidden="true" class="i"><use href="#iclose"/></svg></button></div>
+</div></header>
+<main id="home">
+<section class="top">
+<div class="wrap stage">
+<div class="intro"><div class="label">Облачная платформа</div>
+<h1>GPU-серверы<br>для ИИ и 3D<span>.</span></h1>
+<p>Запускайте нейросети, обучайте модели и&nbsp;рендерьте сложные сцены в&nbsp;облаке. Выбирайте мощность с&nbsp;почасовой оплатой.</p>
+<div class="ctas"><a class="hot action" href="#config"><svg aria-hidden="true" class="i"><use href="#isliders"/></svg>Собрать сервер</a><a class="action outline" href="#lab"><span class="play"><svg aria-hidden="true" class="i"><use href="#iplay"/></svg></span>Смотреть демо</a></div>
+</div>
+<div class="diagram">
+<div class="mesh"></div>
+<div class="model" id="model" role="group" aria-label="Интерактивная модель сервера. Потяни вверх, чтобы раздвинуть слои.">
+<div class="ground"></div>
+<img class="unit base" src="unit2.webp" alt="Основание вычислительного модуля" draggable="false">
+<img class="unit chip" src="unit1.webp" alt="Вычислительное ядро" draggable="false">
+<img class="unit plate" src="unit0.webp" alt="Вентилируемая крышка" draggable="false">
+<div class="guide g1"></div><div class="guide g2"></div>
+<span class="tag ta">NX–80 <b>/</b> GPU</span><span class="tag tb">80 GB HBM</span>
+<div class="cross tl"></div><div class="cross tr"></div><div class="cross bl"></div><div class="cross br"></div>
+</div>
+<div class="explode"><button id="explode"><svg aria-hidden="true" class="i"><use href="#ilayers"/></svg><span>Разобрать</span></button><input id="separate" type="range" min="0" max="100" value="53" aria-label="Расстояние между слоями"></div>
+</div>
+</div></section>
+<div class="stack"><div class="wrap line"><div>Стек платформы</div><div class="logos"><span><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>PyTorch</title><path d="M12.005 0L4.952 7.053a9.865 9.865 0 000 14.022 9.866 9.866 0 0014.022 0c3.984-3.9 3.986-10.205.085-14.023l-1.744 1.743c2.904 2.905 2.904 7.634 0 10.538s-7.634 2.904-10.538 0-2.904-7.634 0-10.538l4.647-4.646.582-.665zm3.568 3.899a1.327 1.327 0 00-1.327 1.327 1.327 1.327 0 001.327 1.328A1.327 1.327 0 0016.9 5.226 1.327 1.327 0 0015.573 3.9z"/></svg>PyTorch</span><span><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>TensorFlow</title><path d="M1.292 5.856L11.54 0v24l-4.095-2.378V7.603l-6.168 3.564.015-5.31zm21.43 5.311l-.014-5.31L12.46 0v24l4.095-2.378V14.87l3.092 1.788-.018-4.618-3.074-1.756V7.603l6.168 3.564z"/></svg>TensorFlow</span><span><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>NVIDIA</title><path d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z"/></svg>NVIDIA</span><span><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Docker</title><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></svg>docker</span><span><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Blender</title><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg>blender</span></div></div></div>
+<section id="lab"><div class="wrap">
+<div class="label">Интерактивное демо</div>
+<div class="lead"><h2>GPU в деле<span>.</span></h2><p>Выберите задачу и запустите симуляцию. Посмотрите, как меняется изображение на каждом этапе обработки.</p></div>
+<div class="labgrid">
+<div class="jobs" role="group" aria-label="Сценарии"><button class="job" aria-pressed="true"><b>Генерация изображений</b><span>Из текста в детальный пейзаж</span></button><button class="job" aria-pressed="false"><b>3D-визуализация</b><span>Из геометрии в освещённую сцену</span></button><button class="job" aria-pressed="false"><b>Компьютерное зрение</b><span>Поиск объектов в кадре</span></button>
+<a class="action outline" id="usepreset" href="#config"><svg aria-hidden="true" class="i"><use href="#isliders"/></svg>Применить настройки</a></div>
+<div class="monitor">
+<div class="screen" id="screen">
+<img id="photo" src="scene0.webp" width="1024" height="506" alt="Светящаяся сфера над чёрным озером">
+<canvas id="render" width="1024" height="506"></canvas>
+<button id="full" aria-label="Увеличить изображение"><svg aria-hidden="true" class="i"><use href="#iexpand"/></svg></button>
+<div class="badges"><span id="engine">DIFFUSION</span><span id="hardware">NX–48</span></div>
+<div id="object">Куб · образец</div>
+<div id="scan"></div>
+</div>
+<div class="runline"><span id="processlabel" aria-live="polite">Готово к запуску</span><span id="percent"></span></div>
+<div class="track"><div id="progress"></div></div>
+<div class="controls"><button id="run" class="hot"><svg aria-hidden="true" class="i"><use href="#iplay"/></svg>Запустить</button><span id="duration">Симуляция · 6 с</span><div class="dots"><button aria-label="Пейзаж" aria-pressed="true"></button><button aria-label="Дом" aria-pressed="false"></button><button aria-label="Робот" aria-pressed="false"></button></div></div>
+</div></div>
+<p class="fine">В демо используются готовые изображения и эффекты браузера. Реальные GPU не задействованы.</p>
+</div></section>
+<section id="config"><div class="wrap"><div class="label">Конфигуратор</div><h2>Соберите сервер<span>.</span></h2>
+<div class="builder">
+<div class="form"><h3>Вычислительный модуль</h3><div id="choices" role="group" aria-label="Тип GPU"></div>
+<div class="param"><label for="gpus">Количество GPU</label><output id="gout" for="gpus">1 шт.</output></div>
+<input class="slider" type="range" id="gpus" min="1" max="8" value="1"><div class="scale"><span>1</span><span>8</span></div>
+<div class="param"><label for="hours">Время работы</label><output id="hout" for="hours">8 ч</output></div>
+<input class="slider" type="range" id="hours" min="1" max="720" value="8"><div class="times"><button data-h="1">1 час</button><button data-h="8">8 часов</button><button data-h="24">Сутки</button><button data-h="168">Неделя</button><button data-h="720">30 дней</button></div>
+</div>
+<aside><div class="specname"><svg aria-hidden="true" class="i"><use href="#icpu"/></svg><h3 id="machine">NX–48</h3><span>DEMO</span></div>
+<dl id="specs"></dl><div class="totals"><span id="calculation"></span><strong aria-live="polite" id="price"></strong></div>
+<button class="hot" id="create"><svg aria-hidden="true" class="i"><use href="#iconsole"/></svg>Запустить в консоли</button><button id="copy"><svg aria-hidden="true" class="i"><use href="#icopy"/></svg>Скопировать конфигурацию</button>
+<p class="small">Цены условные. Запуск симулируется на этом устройстве, без регистрации и оплаты.</p>
+</aside>
+</div></div></section>
+<section id="faq"><div class="wrap faqgrid"><div><div class="label">FAQ</div><h2>Вопросы<span>.</span></h2></div>
+<div><details><summary>Чем GPU отличается от CPU?</summary><p>Центральный процессор (CPU) управляет программой и выполняет разные операции. Графический процессор (GPU) умеет одновременно выполнять много похожих вычислений. Это полезно, например, когда программа рассчитывает свет для миллионов точек изображения.</p></details>
+<details><summary>Как выбрать объём видеопамяти?</summary><p>Уточните, сколько памяти требуют модель или сцена. Выберите модуль с запасом. Например, для сцены на 32 ГБ подойдёт NX–48. Несколько GPU смогут разделить нагрузку, только если ваша программа это поддерживает.</p></details>
+<details><summary>Как считается стоимость?</summary><p>Ставка выбранного модуля умножается на количество GPU и часы работы. Например, два NX–48 на 8 часов по 120 ₽ обойдутся в 1 920 ₽. Это демонстрационный расчёт.</p></details>
+<details><summary>Что можно делать в консоли?</summary><p>Запускать и останавливать виртуальную конфигурацию, наблюдать за симуляцией нагрузки и сохранять параметры в файл JSON. При перезагрузке страницы симуляция завершится.</p></details>
+<details><summary>Можно арендовать настоящий сервер?</summary><p>NODERA — вымышленная облачная платформа для портфолио Yadzutoro. Сайт показывает, как может работать сервис аренды. Он не принимает платежи и не создаёт реальные серверы.</p></details>
+</div></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 36" fill="#ff5c12"><path d="M0 34 13 2h11L11 34zm16 0L29 2h11L27 34zm16 0L45 2h11L43 34z"/></svg>NODERA</a><span>Дизайн-концепт · Yadzutoro</span><a href="https://t.me/Yadzutoro" target="_blank" rel="noopener">Обсудить проект</a></div></footer>
+<dialog id="terminal" aria-labelledby="title"><div class="dialogbar"><svg aria-hidden="true" class="i"><use href="#iconsole"/></svg><h2 id="title">Консоль</h2><button class="square" aria-label="Закрыть" data-close><svg aria-hidden="true" class="i"><use href="#iclose"/></svg></button></div>
+<div id="empty"><p>Здесь появятся график нагрузки и журнал запуска. Соберите сервер или попробуйте текущую конфигурацию.</p><button class="hot" id="quick">Запустить демо</button><button class="outline" id="tune">Настроить</button></div>
+<div id="active" hidden><div id="summary"></div><div class="metrics"><b id="load">0%</b><span>Нагрузка GPU</span><time id="clock">00:00</time></div><canvas width="980" height="210" id="graph"></canvas><div id="log" role="log"></div>
+<div class="buttons"><button id="pause" class="hot">Остановить</button><button id="save" class="outline">Скачать JSON</button></div></div>
+<p class="small">Симуляция в браузере · без подключения к серверу</p></dialog>
+<dialog id="viewer" aria-label="Просмотр результата"><button class="square" aria-label="Закрыть" data-close><svg aria-hidden="true" class="i"><use href="#iclose"/></svg></button><img alt="" id="big"></dialog>
+<div id="notice" role="status"></div>
+</body></html>
