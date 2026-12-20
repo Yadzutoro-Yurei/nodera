@@ -23,33 +23,28 @@ all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 all('dialog').forEach(el=>el.addEventListener('click',e=>{const r=el.getBoundingClientRect();if(e.target===el&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))el.close()}));
 function fill(el){el.style.setProperty('--pos',(el.value-el.min)/(el.max-el.min)*100+'%')}
 const model=$('#model'),explode=$('#explode');
-let pastTrigger=false,trigger=40;
+let introPending=true;
 function setExploded(open){
  model.classList.toggle('expanded',open);
  explode.setAttribute('aria-expanded',String(open));
  $('#explode span').textContent=open?'Собрать':'Разобрать';
 }
-function syncModel(){
- // Only crossing a threshold changes state. A manual choice survives ordinary scrolling.
- const y=window.scrollY;
- if(!pastTrigger && y>=trigger){
-  pastTrigger=true;
-  if(!noMotion.matches)setExploded(true);
- }else if(pastTrigger && y<=6){
-  pastTrigger=false;
-  if(!noMotion.matches)setExploded(false);
- }
+explode.onclick=()=>{
+ introPending=false;
+ setExploded(!model.classList.contains('expanded'));
+};
+// Wait for the layers and a painted closed frame. A manual click always takes priority.
+async function revealModel(){
+ await Promise.all(all('#model .unit').map(async img=>{
+  try{await img.decode()}catch{}
+ }));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!introPending)return;
+  introPending=false;
+  setExploded(true);
+ }));
 }
-function measureModel(){
- const box=model.getBoundingClientRect();
- trigger=Math.max(40,box.top+window.scrollY+box.height*.52-window.innerHeight*.78);
- syncModel();
-}
-explode.onclick=()=>setExploded(!model.classList.contains('expanded'));
-window.addEventListener('scroll',syncModel,{passive:true});
-window.addEventListener('resize',measureModel,{passive:true});
-window.addEventListener('pageshow',measureModel);
-measureModel();
+revealModel();
 all('.intro>*').forEach((el,j)=>motion(el,[{translate:'0 22px',opacity:0},{translate:'0 0',opacity:1}],690,j*80));
 if('IntersectionObserver' in window&&!noMotion.matches){
  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){motion(target,[{translate:'0 24px',opacity:.1},{translate:'0 0',opacity:1}],700);io.unobserve(target)}}),{threshold:.12});
