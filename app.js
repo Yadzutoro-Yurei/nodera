@@ -23,16 +23,17 @@ all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 all('dialog').forEach(el=>el.addEventListener('click',e=>{const r=el.getBoundingClientRect();if(e.target===el&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))el.close()}));
 function fill(el){el.style.setProperty('--pos',(el.value-el.min)/(el.max-el.min)*100+'%')}
 const model=$('#model'),explode=$('#explode');
+// Only a button press can start motion. Both layouts are static CSS.
 explode.onclick=()=>{
- const open=model.classList.toggle('expanded');
+ const layers=all('#model .plate,#model .base,#model .ground');
+ const previous=layers.map(el=>el.getBoundingClientRect().top);
+ const open=!model.classList.toggle('assembled');
  explode.setAttribute('aria-expanded',String(open));
  $('#explode span').textContent=open?'Собрать':'Разобрать';
+ layers.forEach(el=>el.getAnimations?.().forEach(a=>a.cancel()));
+ const offsets=layers.map((el,i)=>previous[i]-el.getBoundingClientRect().top);
+ layers.forEach((el,i)=>motion(el,[{transform:'translateY('+offsets[i]+'px)'},{transform:'none'}],650));
 };
-all('.intro>*').forEach((el,j)=>motion(el,[{translate:'0 22px',opacity:0},{translate:'0 0',opacity:1}],690,j*80));
-if('IntersectionObserver' in window&&!noMotion.matches){
- const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){motion(target,[{translate:'0 24px',opacity:.1},{translate:'0 0',opacity:1}],700);io.unobserve(target)}}),{threshold:.12});
- all('.logos,.lead,.monitor,.form,aside,.faqgrid').forEach(el=>io.observe(el))
-}
 const modules=[{name:'NX–24',vram:24,cpu:8,ram:32,rate:65},{name:'NX–48',vram:48,cpu:16,ram:64,rate:120},{name:'NX–80',vram:80,cpu:24,ram:128,rate:215}];
 const scenes=[
  {name:'DIFFUSION',desc:'Светящаяся сфера над чёрным озером',preset:[1,1,2],states:['Подготовка шума','Уточнение формы','Проработка света','Детализация']},
