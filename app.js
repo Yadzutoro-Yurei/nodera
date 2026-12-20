@@ -23,28 +23,11 @@ all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 all('dialog').forEach(el=>el.addEventListener('click',e=>{const r=el.getBoundingClientRect();if(e.target===el&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))el.close()}));
 function fill(el){el.style.setProperty('--pos',(el.value-el.min)/(el.max-el.min)*100+'%')}
 const model=$('#model'),explode=$('#explode');
-let introPending=true;
-function setExploded(open){
- model.classList.toggle('expanded',open);
+explode.onclick=()=>{
+ const open=model.classList.toggle('expanded');
  explode.setAttribute('aria-expanded',String(open));
  $('#explode span').textContent=open?'Собрать':'Разобрать';
-}
-explode.onclick=()=>{
- introPending=false;
- setExploded(!model.classList.contains('expanded'));
 };
-// Wait for the layers and a painted closed frame. A manual click always takes priority.
-async function revealModel(){
- await Promise.all(all('#model .unit').map(async img=>{
-  try{await img.decode()}catch{}
- }));
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  if(!introPending)return;
-  introPending=false;
-  setExploded(true);
- }));
-}
-revealModel();
 all('.intro>*').forEach((el,j)=>motion(el,[{translate:'0 22px',opacity:0},{translate:'0 0',opacity:1}],690,j*80));
 if('IntersectionObserver' in window&&!noMotion.matches){
  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){motion(target,[{translate:'0 24px',opacity:.1},{translate:'0 0',opacity:1}],700);io.unobserve(target)}}),{threshold:.12});
